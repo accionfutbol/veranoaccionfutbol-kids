@@ -434,6 +434,37 @@
         }
         .sede-detail i { color: var(--rosa); font-size: .9rem; width: 20px; text-align: center; }
 
+        /* ── CALENDARIO 4 SÁBADOS ── */
+        .cal-section { background: linear-gradient(180deg, var(--negro-soft), var(--negro)); }
+        .cal-head { text-align: center; }
+        .cal-head .section-desc { margin: 0 auto; }
+        .cal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+        .cal {
+            background: var(--negro-card); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden;
+            text-align: center; display: flex; flex-direction: column; transition: transform .3s, border-color .3s, box-shadow .3s;
+        }
+        .cal:hover { transform: translateY(-6px); border-color: rgba(255,46,147,.45); box-shadow: 0 18px 40px rgba(255,46,147,.15); }
+        .cal-top {
+            position: relative; padding: 16px 12px 12px; background: linear-gradient(135deg, var(--rosa), var(--rosa-dark));
+            font-weight: 800; font-size: .78rem; letter-spacing: 3px; text-transform: uppercase;
+        }
+        .cal-top::before, .cal-top::after { content: ''; position: absolute; top: -5px; width: 10px; height: 20px; border-radius: 6px; background: var(--negro-soft); border: 2px solid rgba(255,255,255,.35); }
+        .cal-top::before { left: 28%; } .cal-top::after { right: 28%; }
+        .cal-body { padding: 18px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+        .cal-dow { color: var(--gris); font-weight: 700; font-size: .75rem; letter-spacing: 3px; text-transform: uppercase; }
+        .cal-day { font-family: 'Bebas Neue', sans-serif; font-size: 5.6rem; line-height: .95; letter-spacing: 2px; }
+        .cal-n { color: var(--rosa); font-weight: 800; font-size: .72rem; letter-spacing: 2.5px; text-transform: uppercase; }
+        .cal-what { color: #ccc; font-size: .9rem; line-height: 1.5; margin: 10px 0 16px; min-height: 2.9em; }
+        .cal-special {
+            margin-top: auto; width: 100%; display: grid; justify-items: center; gap: 6px; padding: 14px 10px; border-radius: 12px;
+            background: rgba(255,46,147,.1); border: 1px solid rgba(255,46,147,.4);
+            color: var(--rosa-light); font-weight: 800; font-size: .82rem; letter-spacing: 1px; line-height: 1.35; text-transform: uppercase;
+        }
+        .cal-special i { font-size: 1.3rem; color: var(--rosa); }
+        .cal-special small { color: var(--gris); font-weight: 600; letter-spacing: .5px; text-transform: none; font-size: .8rem; }
+        @media (max-width: 1000px) { .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .cal-grid { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; } }
+
         /* ── PRECIO ── */
         .precio-section { background: var(--negro); position: relative; overflow: hidden; }
         .precio-section::before {
@@ -704,7 +735,7 @@
     <div class="container reveal">
         <span class="section-label">Información general</span>
         <h2 class="section-title">Todo lo que necesitas saber</h2>
-        <p class="section-desc">Cuatro sábados de fútbol y juegos, con la metodología Acción Fútbol.</p>
+        <p class="section-desc">Cuatro sábados de entrenamiento de alto rendimiento, con la metodología Acción Fútbol.</p>
         <div class="info-grid">
             <div class="info-card">
                 <div class="info-icon"><i class="fas fa-calendar-alt"></i></div>
@@ -714,7 +745,7 @@
             <div class="info-card">
                 <div class="info-icon"><i class="fas fa-clock"></i></div>
                 <h3>Horarios</h3>
-                <p>Sábados de <strong>09:00 a 10:20</strong> horas.</p>
+                <p><strong>7 y 8 años:</strong> 9:00 a 10:20 hrs.<br><strong>9 a 15 años:</strong> 10:30 a 12:00 hrs.</p>
             </div>
             <div class="info-card">
                 <div class="info-icon"><i class="fas fa-users"></i></div>
@@ -751,48 +782,48 @@
     <div class="container reveal">
         <span class="section-label">El programa</span>
         <h2 class="section-title">¿Qué vamos a hacer?</h2>
-        <p class="section-desc">Metodología Acción Fútbol — todo en base a juegos.</p>
+        <p class="section-desc">Metodología Acción Fútbol de alto rendimiento: técnica, físico, táctica y competencia en cada sesión.</p>
         <div class="programa-grid">
             <div class="programa-item">
                 <div class="programa-num">01</div>
                 <div>
-                    <h4>Entrenamientos en base a juegos</h4>
-                    <p>Planificación profesional adaptada a jugadores de 7 a 15 años. Aprenden fútbol jugando.</p>
+                    <h4>Entrenamiento técnico, físico y táctico</h4>
+                    <p>Planificación profesional de alto rendimiento para jugadores de 7 a 15 años, con objetivos claros en cada sesión.</p>
                 </div>
             </div>
             <div class="programa-item">
                 <div class="programa-num">02</div>
                 <div>
                     <h4>Visita de futbolista profesional</h4>
-                    <p>Conocer y compartir con una figura del fútbol profesional chileno.</p>
+                    <p>Un referente del fútbol profesional chileno comparte su experiencia, disciplina y mentalidad competitiva.</p>
                 </div>
             </div>
             <div class="programa-item">
                 <div class="programa-num">03</div>
                 <div>
-                    <h4>Interacción familiar</h4>
-                    <p>Los apoderados entran a la cancha y comparten con sus hijos. Juegos con agua incluidos.</p>
+                    <h4>Entrenamiento con apoderados</h4>
+                    <p>Los apoderados entran a la cancha y viven de cerca el trabajo y el progreso de sus hijos.</p>
                 </div>
             </div>
             <div class="programa-item">
                 <div class="programa-num">04</div>
                 <div>
                     <h4>Registro fotográfico y audiovisual</h4>
-                    <p>Sesiones fotográficas individuales y grupales profesionales para disfrutar en familia.</p>
+                    <p>Sesiones fotográficas individuales y grupales, y registro en video de entrenamientos y partidos.</p>
                 </div>
             </div>
             <div class="programa-item">
                 <div class="programa-num">05</div>
                 <div>
                     <h4>Medalla y diploma</h4>
-                    <p>Reconocimiento para todos al finalizar el Soccer Camp.</p>
+                    <p>Reconocimiento al esfuerzo y al rendimiento de cada jugador al finalizar el Soccer Camp.</p>
                 </div>
             </div>
             <div class="programa-item">
                 <div class="programa-num">06</div>
                 <div>
-                    <h4>Actividades con agua</h4>
-                    <p>Juegos refrescantes de verano. Los niños lo aman, los papás también.</p>
+                    <h4>Entrenamiento con agua</h4>
+                    <p>Circuitos y ejercicios con agua para entrenar con intensidad en pleno verano, con hidratación y recuperación.</p>
                 </div>
             </div>
         </div>
@@ -820,6 +851,59 @@
     </div>
 </section>
 
+<!-- ══════ CALENDARIO 4 SÁBADOS ══════ -->
+<section class="cal-section" id="calendario">
+    <div class="container reveal">
+        <div class="cal-head">
+            <span class="section-label">Programa</span>
+            <h2 class="section-title">4 sábados de enero</h2>
+            <p class="section-desc">Cada sábado tiene un objetivo de entrenamiento + una actividad especial.</p>
+        </div>
+        <div class="cal-grid">
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">9</span>
+                    <span class="cal-n">Semana 1</span>
+                    <p class="cal-what">Definición y finalización: técnica de remate y toma de decisiones frente al arco.</p>
+                    <div class="cal-special"><i class="fas fa-flag-checkered" aria-hidden="true"></i>Inauguración<br>Soccer Camp</div>
+                </div>
+            </article>
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">16</span>
+                    <span class="cal-n">Semana 2</span>
+                    <p class="cal-what">Pase, control y conducción a máxima intensidad.</p>
+                    <div class="cal-special"><i class="fas fa-droplet" aria-hidden="true"></i>Entrenamiento<br>con agua</div>
+                </div>
+            </article>
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">23</span>
+                    <span class="cal-n">Semana 3</span>
+                    <p class="cal-what">Competencia: aplicación táctica en partidos reales.</p>
+                    <div class="cal-special"><i class="fas fa-trophy" aria-hidden="true"></i>Torneo Interno<br>Acción Fútbol + Premiación<small>Medallas</small></div>
+                </div>
+            </article>
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">30</span>
+                    <span class="cal-n">Semana 4</span>
+                    <p class="cal-what">Juego colectivo y cierre del ciclo de entrenamiento.</p>
+                    <div class="cal-special"><i class="fas fa-award" aria-hidden="true"></i>Entrenamiento con agua<br>+ Reconocimiento<small>Diplomas</small></div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
 <!-- ══════ PRECIO ══════ -->
 <section class="precio-section" id="precio">
     <div class="container reveal">
@@ -830,7 +914,7 @@
             <p class="precio-desc">Plan A — 4 sábados de enero 2027<br>Sábado 9, 16, 23 y 30</p>
             <ul class="precio-features">
                 <li><i class="fas fa-check"></i> 4 sábados de enero</li>
-                <li><i class="fas fa-check"></i> Sábados de 09:00 a 10:20 horas</li>
+                <li><i class="fas fa-check"></i> 7 y 8 años: 9:00 a 10:20 · 9 a 15 años: 10:30 a 12:00</li>
                 <li><i class="fas fa-check"></i> Sede Las Condes, Club Oriente</li>
                 <li><i class="fas fa-check"></i> Edades de 7 a 15 años</li>
                 <li><i class="fas fa-check"></i> Medalla y diploma para todos</li>
