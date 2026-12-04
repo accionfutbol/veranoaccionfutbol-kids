@@ -315,6 +315,69 @@
         .programa-item p { color: var(--texto); font-size: .95rem; line-height: 1.5; font-weight: 600; }
         @media (max-width: 680px) { .programa-grid { grid-template-columns: 1fr; } }
 
+        /* ── CALENDARIO 4 SÁBADOS ── */
+        .cal-section { background: linear-gradient(180deg, #bdf0ff 0%, #e6f9ff 55%, #fff1c9 100%); overflow-x: clip; }
+        .cal-section .section-label { background: var(--naranja); }
+        .cal-section .section-title mark::after { background: var(--rosa); opacity: .35; }
+        .cal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 52px; position: relative; z-index: 2; }
+        .cal {
+            background: #fff; border: 4px solid var(--tinta); border-radius: 26px; overflow: hidden; text-align: center;
+            box-shadow: 7px 7px 0 var(--tinta); transition: transform .25s;
+        }
+        .cal:nth-child(odd) { transform: rotate(-2deg); }
+        .cal:nth-child(even) { transform: rotate(2deg) translateY(14px); }
+        .cal:hover { transform: rotate(0) translateY(-6px) scale(1.03); }
+        .cal-top {
+            position: relative; padding: 22px 12px 12px; background: var(--c, var(--rosa)); color: #fff;
+            font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 1.5px; text-transform: uppercase;
+            border-bottom: 4px solid var(--tinta);
+        }
+        .cal-top::before, .cal-top::after {
+            content: ''; position: absolute; top: -6px; width: 14px; height: 26px; border-radius: 8px;
+            background: #fff; border: 3px solid var(--tinta);
+        }
+        .cal-top::before { left: 26%; } .cal-top::after { right: 26%; }
+        .cal:nth-child(1) { --c: var(--rosa); } .cal:nth-child(2) { --c: var(--celeste); }
+        .cal:nth-child(3) { --c: var(--naranja); } .cal:nth-child(4) { --c: var(--verde); }
+        .cal-body { padding: 16px 18px 22px; display: grid; justify-items: center; gap: 4px; }
+        .cal-dow { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.1rem; color: var(--texto); text-transform: uppercase; letter-spacing: 2px; }
+        .cal-day { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 6rem; line-height: .9; color: var(--tinta); text-shadow: 5px 5px 0 var(--c); }
+        .cal-n { font-weight: 900; font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--c); margin-top: 4px; }
+        .cal-what { color: var(--texto); font-weight: 700; font-size: 1rem; line-height: 1.45; margin: 6px 0 10px; min-height: 2.9em; }
+        .cal-special {
+            width: 100%; display: grid; justify-items: center; gap: 4px; padding: 14px 10px; border-radius: 18px;
+            background: var(--amarillo); border: 3px solid var(--tinta);
+            font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.1rem; line-height: 1.15; color: var(--tinta); text-transform: uppercase;
+        }
+        .cal-special span { font-size: 2rem; line-height: 1; animation: wiggle 2.4s ease-in-out infinite; }
+        .palm { position: absolute; z-index: 1; font-size: clamp(5rem, 11vw, 9rem); line-height: 1; transform-origin: 50% 100%; animation: sway 4s ease-in-out infinite; pointer-events: none; user-select: none; filter: drop-shadow(6px 6px 0 rgba(30,18,64,.18)); }
+        .palm.p1 { left: -18px; bottom: 30px; }
+        .palm.p2 { right: -18px; top: 110px; animation-delay: -2s; }
+        .palm.p3 { right: 8%; bottom: 10px; font-size: clamp(3.5rem, 7vw, 5.5rem); animation-delay: -1s; }
+        .bball { position: absolute; z-index: 1; width: var(--s, 70px); pointer-events: none; }
+        .bball svg { display: block; width: 100%; height: auto; animation: ballJump 1.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+        .bball i { display: block; width: 80%; height: 10px; margin: 4px auto 0; border-radius: 50%; background: rgba(30,18,64,.22); animation: ballShadow 1.5s cubic-bezier(.5, 0, .5, 1) infinite; }
+        .bball.b1 { --s: 74px; left: 7%; top: 150px; }
+        .bball.b2 { --s: 56px; right: 18%; top: 70px; }
+        .bball.b2 svg, .bball.b2 i { animation-delay: -.6s; animation-duration: 1.3s; }
+        .bball.b3 { --s: 64px; left: 30%; bottom: 18px; }
+        .bball.b3 svg, .bball.b3 i { animation-delay: -1s; }
+        @keyframes ballJump {
+            0%, 100% { transform: translateY(0) scale(1.12, .88) rotate(0deg); }
+            15% { transform: translateY(-20px) scale(.95, 1.05) rotate(40deg); }
+            50% { transform: translateY(-90px) scale(1) rotate(180deg); }
+            85% { transform: translateY(-20px) scale(.95, 1.05) rotate(320deg); }
+        }
+        @keyframes ballShadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.45); opacity: .4; } }
+        @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+        @media (max-width: 1000px) { .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; } }
+        @media (max-width: 560px) {
+            .cal-grid { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; }
+            .cal:nth-child(even) { transform: rotate(2deg); }
+            .palm.p2 { top: 42%; } .palm.p3 { display: none; }
+            .bball.b1 { left: auto; right: 8%; top: auto; bottom: 14px; } .bball.b2 { display: none; } .bball.b3 { left: 8%; }
+        }
+
         /* ── INSTAGRAM ── */
         .galeria-section { background: var(--amarillo); }
         .ig-head { text-align: center; }
@@ -533,7 +596,7 @@
         <span class="hero-badge">⚽ Soccer Camp Kids · 4 a 6 años</span>
         <h1>APRENDEMOS <span>JUGANDO</span> <em>KIDS</em></h1>
         <p class="hero-sub">¡Un verano lleno de fútbol, amigos y diversión!<br><span class="hero-place">Acción Fútbol — Santiago de Chile</span></p>
-        <p class="hero-date">📅 4 sábados de enero 2027</p>
+        <p class="hero-date">☀️ 4 sábados de enero 2027</p>
         <div class="hero-buttons">
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSdxQcauiAtDhJhF2UYgBm204FwIXQDKy63c2uTdalGtJY5EBQ/viewform" target="_blank" rel="noopener" class="btn-primary">¡Inscríbete ahora! 🚀</a>
             <a href="#info" class="btn-secondary">Más info</a>
@@ -650,6 +713,75 @@
                     <p>Juegos refrescantes de verano. Los niños lo aman, los papás también.</p>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════ CALENDARIO 4 SÁBADOS ══════ -->
+<section class="cal-section" id="calendario">
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="--c:#bdf0ff"><path d="M0,30 C120,60 240,0 360,30 C480,60 600,0 720,30 C840,60 960,0 1080,30 C1200,60 1320,0 1440,30 L1440,60 L0,60 Z"/></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="beachball" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="#fff"/>
+        <path d="M50 50 L50 4 A46 46 0 0 1 89.8 27 Z" fill="#ff2e93"/>
+        <path d="M50 50 L89.8 73 A46 46 0 0 1 50 96 Z" fill="#ffd23f"/>
+        <path d="M50 50 L10.2 73 A46 46 0 0 1 10.2 27 Z" fill="#1fb6f0"/>
+        <circle cx="50" cy="50" r="7" fill="#fff" stroke="#1e1240" stroke-width="3"/>
+        <ellipse cx="34" cy="24" rx="11" ry="6" fill="#fff" opacity=".7" transform="rotate(-30 34 24)"/>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#1e1240" stroke-width="4"/>
+    </symbol></defs></svg>
+    <span class="palm p1" aria-hidden="true">🌴</span>
+    <span class="palm p2" aria-hidden="true">🌴</span>
+    <span class="palm p3" aria-hidden="true">🌴</span>
+    <span class="bball b1"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#beachball"/></svg><i></i></span>
+    <span class="bball b2"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#beachball"/></svg><i></i></span>
+    <span class="bball b3"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#beachball"/></svg><i></i></span>
+    <div class="container reveal">
+        <div style="text-align:center">
+            <span class="section-label">Programa</span>
+            <h2 class="section-title">4 sábados de <mark>enero</mark> ☀️</h2>
+            <p class="section-desc" style="margin:0 auto">Cada sábado tiene entrenamiento en base a juegos + una actividad especial que tu hijo no va a olvidar.</p>
+        </div>
+        <div class="cal-grid">
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">9</span>
+                    <span class="cal-n">Semana 1</span>
+                    <p class="cal-what">Goles y definiciones en base a juegos</p>
+                    <div class="cal-special"><span aria-hidden="true">🎉</span>Inauguración<br>Soccer Camp</div>
+                </div>
+            </article>
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">16</span>
+                    <span class="cal-n">Semana 2</span>
+                    <p class="cal-what">Pases y conducción en base a juegos</p>
+                    <div class="cal-special"><span aria-hidden="true">💦</span>Juegos<br>con agua</div>
+                </div>
+            </article>
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">23</span>
+                    <span class="cal-n">Semana 3</span>
+                    <p class="cal-what">Competencias en base a juegos</p>
+                    <div class="cal-special"><span aria-hidden="true">🏆</span>Torneo Interno<br>Acción Fútbol Kids</div>
+                </div>
+            </article>
+            <article class="cal">
+                <div class="cal-top">Enero 2027</div>
+                <div class="cal-body">
+                    <span class="cal-dow">Sábado</span>
+                    <span class="cal-day">30</span>
+                    <span class="cal-n">Semana 4</span>
+                    <p class="cal-what">Juegos lúdicos en base a fútbol</p>
+                    <div class="cal-special"><span aria-hidden="true">🏅</span>Agua +<br>Premiación</div>
+                </div>
+            </article>
         </div>
     </div>
 </section>
