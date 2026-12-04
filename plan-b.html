@@ -731,6 +731,26 @@
             .wk-title span { display: block; font-size: .7em; }
         }
 
+        .plan-banner {
+            margin-top: 40px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px;
+            padding: 30px 40px; border-radius: 20px; position: relative; overflow: hidden;
+            background: linear-gradient(120deg, rgba(255,46,147,.16), rgba(255,46,147,.04) 55%), var(--negro-card);
+            border: 1px solid rgba(255,46,147,.4);
+        }
+        .plan-banner::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, var(--rosa), var(--rosa-dark)); }
+        .plan-banner-tag { display: inline-block; color: var(--rosa); font-weight: 800; font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; }
+        .plan-banner-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 1.5px; line-height: 1; margin-top: 6px; }
+        .plan-banner-stats { display: grid; grid-template-columns: 1fr 1fr; justify-self: end; width: min(100%, 620px); }
+        .plan-stat { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 24px; }
+        .plan-stat + .plan-stat { border-left: 1px solid rgba(255,255,255,.14); }
+        .plan-stat i { width: 56px; height: 56px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; font-size: 1.45rem; color: #fff; background: linear-gradient(135deg, var(--rosa), var(--rosa-dark)); }
+        .plan-stat strong { display: block; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 3.4rem; line-height: .9; color: var(--blanco); }
+        .plan-stat span { display: block; color: #cfcfcf; font-size: .82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+        @media (max-width: 860px) {
+            .plan-banner { grid-template-columns: 1fr; gap: 22px; padding: 26px 24px; text-align: center; }
+            .plan-banner-stats { justify-self: stretch; width: 100%; }
+            .plan-stat { flex-direction: column; gap: 10px; padding: 4px 10px; text-align: center; }
+        }
     </style>
 </head>
 <body>
@@ -1162,6 +1182,22 @@
                     </article>
                 </div>
             </div>
+        <div class="plan-banner">
+            <div class="plan-banner-head">
+                <span class="plan-banner-tag">Plan B · Enero 2027</span>
+                <p class="plan-banner-title">El programa incluye</p>
+            </div>
+            <div class="plan-banner-stats">
+                <div class="plan-stat">
+                    <i class="fas fa-futbol" aria-hidden="true"></i>
+                    <div><strong>24</strong><span>Sesiones presenciales</span></div>
+                </div>
+                <div class="plan-stat">
+                    <i class="fas fa-laptop" aria-hidden="true"></i>
+                    <div><strong>6</strong><span>Charlas online</span></div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
