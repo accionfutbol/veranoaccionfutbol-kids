@@ -685,6 +685,32 @@
             .sedes-grid { grid-template-columns: 1fr; }
         }
         .sede-unica { max-width: 560px; }
+
+        /* ── POR QUÉ ── */
+        .why-section { background: var(--negro-soft); }
+        .why-section .section-title .hl { color: var(--rosa); }
+        .why-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+        .why-card {
+            grid-column: span 2; position: relative; padding: 34px 26px 26px; background: var(--negro-card);
+            border: 1px solid rgba(255,255,255,.07); border-top: 3px solid var(--rosa); border-radius: 16px;
+            transition: transform .3s, border-color .3s, box-shadow .3s;
+        }
+        .why-card:nth-child(4) { grid-column: 2 / span 2; }
+        .why-card:hover { transform: translateY(-6px); border-color: rgba(255,46,147,.45); box-shadow: 0 18px 40px rgba(255,46,147,.15); }
+        .why-num {
+            position: absolute; top: -20px; left: 24px; width: 40px; height: 40px; border-radius: 10px;
+            background: var(--rosa); display: flex; align-items: center; justify-content: center;
+            font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px;
+        }
+        .why-card h3 { font-size: 1.05rem; font-weight: 800; margin: 4px 0 8px; line-height: 1.3; }
+        .why-card h3 i { color: var(--rosa); margin-left: 6px; }
+        .why-card p { color: var(--gris); font-size: .88rem; line-height: 1.6; }
+        @media (max-width: 1000px) {
+            .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+            .why-card, .why-card:nth-child(4) { grid-column: auto; }
+            .why-card:nth-child(5) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -899,6 +925,42 @@
                     <p class="cal-what">Juego colectivo y cierre del ciclo de entrenamiento.</p>
                     <div class="cal-special"><i class="fas fa-award" aria-hidden="true"></i>Juegos con agua<br>+ Reconocimiento<small>Diplomas</small></div>
                 </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ══════ POR QUÉ ══════ -->
+<section class="why-section" id="por-que">
+    <div class="container reveal">
+        <span class="section-label">¿Por qué elegirnos?</span>
+        <h2 class="section-title">¿Por qué <span class="hl">Verano Alto Rendimiento?</span></h2>
+        <p class="section-desc">El mejor plan para que tu hijo siga entrenando este verano y vuelva a su temporada en otro nivel.</p>
+        <div class="why-grid">
+            <article class="why-card">
+                <span class="why-num">1</span>
+                <h3>Entrenamiento de alto rendimiento <i class="fas fa-futbol" aria-hidden="true"></i></h3>
+                <p>Sesiones planificadas con trabajo técnico, físico y táctico. Tu hijo mejora su nivel con objetivos claros en cada sábado.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">2</span>
+                <h3>Ambiente seguro y profesional <i class="fas fa-shield-halved" aria-hidden="true"></i></h3>
+                <p>Staff de entrenadores con metodología Acción Fútbol, especializados en formación de jugadores de 7 a 15 años.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">3</span>
+                <h3>Competencia y experiencias <i class="fas fa-trophy" aria-hidden="true"></i></h3>
+                <p>Inauguración, juegos con agua en pleno verano, torneo interno Acción Fútbol, premiación con medalla y reconocimiento con diploma.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">4</span>
+                <h3>La familia participa <i class="fas fa-people-group" aria-hidden="true"></i></h3>
+                <p>Entrenamiento con apoderados, donde comparten con sus hijos en la cancha. No es solo dejarlos e irse.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">5</span>
+                <h3>Se llevan recuerdos reales <i class="fas fa-camera" aria-hidden="true"></i></h3>
+                <p>Sesiones fotográficas profesionales y registro audiovisual.</p>
             </article>
         </div>
     </div>
