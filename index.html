@@ -46,7 +46,8 @@
         .banner:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
 
         /* Kids */
-        .b-kids .bg { background-image: url(img/poster-kids-4-6-v2.jpg), linear-gradient(160deg, #7c3aed, #c026d3 50%, #ff2e93); }
+        .b-kids .bg { background-image: url(img/banner-4-6.jpg), linear-gradient(160deg, #7c3aed, #c026d3 50%, #ff2e93); }
+        .b-kids .bg, .b-ar .bg { background-position: center 22%; }
         .b-kids::after { background: linear-gradient(180deg, rgba(124,58,237,.35) 0%, rgba(124,58,237,.15) 35%, rgba(30,18,64,.92) 100%); }
         .b-kids .tag { font-family: 'Fredoka', sans-serif; background: var(--amarillo); color: var(--tinta); border: 3px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta); transform: rotate(-3deg); }
         .b-kids h2 { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: .98; text-shadow: 4px 4px 0 var(--tinta); }
@@ -55,7 +56,7 @@
         .b-kids .deco { position: absolute; font-size: 2.6rem; z-index: 0; animation: bob 3.4s ease-in-out infinite; }
 
         /* Alto rendimiento */
-        .b-ar .bg { background-color: #111; background-image: url(img/poster-7-15.jpg); filter: grayscale(.25); }
+        .b-ar .bg { background-color: #111; background-image: url(img/banner-7-15.jpg); filter: grayscale(.25); }
         .b-ar::after { background: linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.2) 35%, rgba(10,10,10,.95) 100%); }
         .b-ar { box-shadow: inset 3px 0 0 var(--rosa); }
         .b-ar .tag { background: var(--rosa); color: #fff; letter-spacing: 2.5px; }
@@ -114,6 +115,8 @@
             .banner { min-height: 50svh; padding: 40px 22px 30px; justify-content: flex-end; }
             .b-kids { padding-top: 150px; }
             .b-ar { box-shadow: inset 0 3px 0 var(--rosa); }
+            .b-kids .bg { background-position: center top; }
+            .b-ar .bg { background-position: center 8%; }
             .top { position: absolute; }
             .top img { width: 50px; }
             .b-kids .d1 { top: auto !important; bottom: 34px; right: 22px !important; }
