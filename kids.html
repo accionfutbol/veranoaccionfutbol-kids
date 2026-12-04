@@ -474,7 +474,9 @@
         @media (max-width: 900px) {
             .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; gap: 34px; }
             .hero-buttons { justify-content: center; }
-            .hero-media { width: min(78%, 300px); }
+            .hero-media { width: min(62%, 250px); order: -1; }
+            .hero { padding-top: 104px; gap: 26px; }
+            .hero h1 { font-size: clamp(2.5rem, 11vw, 4rem); margin-top: 16px; }
             .scroll-indicator { display: none; }
             .hero .deco.star { display: none; }
             .hero .deco.ball:nth-of-type(2) { display: none; }
@@ -537,8 +539,8 @@
         <a class="cat-switch" href="alto-rendimiento">¿Tu hijo/a tiene de 7 a 15 años? Ver Alto Rendimiento →</a>
     </div>
     <div class="hero-media">
-        <video class="hero-video" autoplay muted loop playsinline poster="img/poster-4-6.jpg" aria-label="Niños y niñas jugando en Acción Fútbol Kids">
-            <source src="img/video-4-6.mp4" type="video/mp4">
+        <video class="hero-video" autoplay muted loop playsinline poster="img/poster-kids-4-6-v2.jpg" aria-label="Niños y niñas jugando en Acción Fútbol Kids">
+            <source src="img/video-kids-4-6-v2.mp4" type="video/mp4">
         </video>
         <div class="hero-sticker s1">¡De<b>4 a 6</b>años!</div>
         <div class="hero-sticker s2">🏆 ¡A jugar!</div>
@@ -831,6 +833,18 @@ const secObs = new IntersectionObserver((entries) => {
     });
 }, { rootMargin: '-45% 0px -50% 0px' });
 ['info', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+
+// Video de portada: reproducir cuando esté en pantalla (celulares lo pausan fuera de la vista)
+{
+    const hv = document.querySelector('.hero-video');
+    if (hv) {
+        hv.muted = true;
+        const tryPlay = () => { const pr = hv.play(); if (pr && pr.catch) pr.catch(() => {}); };
+        const hvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) tryPlay(); else hv.pause(); }), { threshold: 0.2 });
+        hvObs.observe(hv);
+        ['touchstart', 'scroll', 'click'].forEach(ev => window.addEventListener(ev, tryPlay, { once: true, passive: true }));
+    }
+}
 
 // Reveal on scroll
 const observer = new IntersectionObserver((entries) => {

@@ -1,14 +1,13 @@
-# veranoaccionfutbol
+# veranoaccionfutbol-kids
 
-Página del programa **Verano Alto Rendimiento Kids 2027** de la Academia Acción Fútbol.
+Sitio del Soccer Camp **Verano 2027** de la Academia Acción Fútbol.
 
-Sitio estático: abre `index.html` o publícalo en cualquier hosting estático (Vercel, Netlify, GitHub Pages).
+- `index.html`: entrada con 2 banners (4 a 6 años y 7 a 15 años). Al elegir, se reproduce el video de la categoría y luego se abre su página.
+- `kids.html`: Verano Kids, 4 a 6 años (video `img/video-kids-4-6-v2.mp4`).
+- `alto-rendimiento.html`: Verano Alto Rendimiento, 7 a 15 años (video `img/video-7-15.mp4`).
+- Inscripciones: todos los botones abren el Google Form de inscripción.
+- `img/`, `css/` y `webfonts/`: imágenes, videos e íconos (Font Awesome 6.5.1).
 
-- `index.html`: la página
-- `img/`: logo, fotos de la galería y video de intro
-- `css/` y `webfonts/`: íconos Font Awesome 6.5.1
+Sitio estático: se publica tal cual en Vercel (no necesita variables ni almacenamiento).
 
-## Versión Kids
-- Video: `index.html` = selector de categoría; `kids.html` (4 a 6 años, video `img/video-4-6.mp4`); `alto-rendimiento.html` (7 a 15 años, video `img/video-7-15.mp4`).
-- Diseño claro y colorido (fuentes Fredoka y Nunito).
-- Para Vercel: conectar un almacenamiento Vercel Blob y definir la variable `ADMIN_PASSWORD` (contraseña de `/admin`).
+Si reemplazas un video o una imagen, súbelo con un nombre nuevo (por ejemplo `-v3`) para que los navegadores no muestren la versión guardada.
