@@ -654,6 +654,87 @@
             .sedes-grid { grid-template-columns: 1fr; }
         }
         .sede-unica { max-width: 560px; }
+
+        /* ── CALENDARIO ENERO ── */
+        .cal-section { background: linear-gradient(180deg, var(--negro-soft), var(--negro)); }
+        .cal-head { text-align: center; }
+        .cal-head .section-desc { margin: 0 auto; }
+        .cal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+        .cal {
+            background: var(--negro-card); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; overflow: hidden;
+            text-align: center; display: flex; flex-direction: column; transition: transform .3s, border-color .3s, box-shadow .3s;
+        }
+        .cal:hover { transform: translateY(-6px); border-color: rgba(255,46,147,.45); box-shadow: 0 18px 40px rgba(255,46,147,.15); }
+        .cal-top {
+            position: relative; padding: 16px 12px 12px; background: linear-gradient(135deg, var(--rosa), var(--rosa-dark));
+            font-weight: 800; font-size: .78rem; letter-spacing: 3px; text-transform: uppercase;
+        }
+        .cal-top::before, .cal-top::after { content: ''; position: absolute; top: -5px; width: 10px; height: 20px; border-radius: 6px; background: var(--negro-soft); border: 2px solid rgba(255,255,255,.35); }
+        .cal-top::before { left: 28%; } .cal-top::after { right: 28%; }
+        .cal-body { padding: 18px 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; }
+        .cal-dow { color: var(--gris); font-weight: 700; font-size: .75rem; letter-spacing: 3px; text-transform: uppercase; }
+        .cal-day { font-family: 'Bebas Neue', sans-serif; font-size: 5.6rem; line-height: .95; letter-spacing: 2px; }
+        .cal-n { color: var(--rosa); font-weight: 800; font-size: .72rem; letter-spacing: 2.5px; text-transform: uppercase; }
+        .cal-what { color: #ccc; font-size: .9rem; line-height: 1.5; margin: 10px 0 16px; min-height: 2.9em; }
+        .cal-special {
+            margin-top: auto; width: 100%; display: grid; justify-items: center; gap: 6px; padding: 14px 10px; border-radius: 12px;
+            background: rgba(255,46,147,.1); border: 1px solid rgba(255,46,147,.4);
+            color: var(--rosa-light); font-weight: 800; font-size: .82rem; letter-spacing: 1px; line-height: 1.35; text-transform: uppercase;
+        }
+        .cal-special i { font-size: 1.3rem; color: var(--rosa); }
+        .cal-special small { color: var(--gris); font-weight: 600; letter-spacing: .5px; text-transform: none; font-size: .8rem; }
+        @media (max-width: 1000px) { .cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .cal-grid { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; } }
+
+        .wk-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 40px auto 0; max-width: 860px; }
+        .wk-tab {
+            font: inherit; color: var(--blanco); cursor: pointer; padding: 14px 10px; border-radius: 14px;
+            background: var(--negro-card); border: 1px solid rgba(255,255,255,.1); display: grid; gap: 2px; transition: .25s;
+        }
+        .wk-tab strong { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.5rem; letter-spacing: 1.5px; line-height: 1; }
+        .wk-tab span { color: var(--gris); font-size: .74rem; font-weight: 600; }
+        .wk-tab:hover { border-color: rgba(255,46,147,.5); }
+        .wk-tab.is-active { background: linear-gradient(135deg, var(--rosa), var(--rosa-dark)); border-color: transparent; box-shadow: 0 10px 28px rgba(255,46,147,.3); }
+        .wk-tab.is-active span { color: rgba(255,255,255,.85); }
+        .wk-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin: 22px 0 6px; color: var(--gris); font-size: .78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .wk-legend span { display: inline-flex; align-items: center; gap: 8px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .dot-f { background: #ff2e93; } .dot-t { background: #3ec7ff; } .dot-ta { background: #ffc83d; }
+        .wk-panel { margin-top: 24px; animation: wkIn .35s ease; }
+        @keyframes wkIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .wk-title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.9rem; letter-spacing: 1.5px; margin-bottom: 16px; }
+        .wk-title span { color: var(--gris); font-family: inherit; font-size: .8em; }
+        .wk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.15fr); gap: 14px; }
+        .day { background: var(--negro-card); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+        .day-top { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 14px; background: #202020; border-bottom: 2px solid var(--rosa); }
+        .day-top span { font-weight: 800; font-size: .74rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gris); }
+        .day-top b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2.1rem; line-height: .9; }
+        .day-rows { padding: 12px 14px 14px; display: grid; gap: 12px; flex: 1; align-content: start; }
+        .day-rows dt { display: flex; align-items: center; gap: 6px; font-size: .64rem; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 3px; }
+        .day-rows dt::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+        .day-rows div:nth-child(1) dt { color: #ff2e93; } .day-rows div:nth-child(2) dt { color: #3ec7ff; } .day-rows div:nth-child(3) dt { color: #ffc83d; }
+        .day-rows dd { color: #d6d6d6; font-size: .82rem; line-height: 1.45; }
+        .day-badge { margin: 0 10px 10px; padding: 8px 10px; border-radius: 10px; display: flex; align-items: center; gap: 8px; font-size: .7rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; line-height: 1.3; }
+        .day-badge--online { background: rgba(255,46,147,.12); color: var(--rosa-light); border: 1px solid rgba(255,46,147,.35); }
+        .day-badge--tt { background: rgba(62,199,255,.1); color: #7fd9ff; border: 1px solid rgba(62,199,255,.35); }
+        .day-badge--desayuno { background: rgba(255,200,61,.1); color: #ffd56b; border: 1px solid rgba(255,200,61,.35); }
+        .day-sat .cal-day { font-size: 4.6rem; }
+        .day-sat .cal-what { min-height: 0; font-size: .85rem; }
+        .wk-summary { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+        .wk-summary li { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 14px; background: var(--negro-card); border: 1px solid rgba(255,255,255,.08); color: #ccc; font-size: .85rem; line-height: 1.4; }
+        .wk-summary i { color: var(--rosa); font-size: 1.5rem; flex-shrink: 0; }
+        .wk-summary strong { color: var(--blanco); font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.6rem; vertical-align: -2px; margin-right: 2px; }
+        @media (max-width: 1100px) {
+            .wk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .wk-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 680px) {
+            .wk-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .wk-grid { grid-template-columns: 1fr; }
+            .wk-summary { grid-template-columns: 1fr; }
+            .wk-title span { display: block; font-size: .7em; }
+        }
+
     </style>
 </head>
 <body>
@@ -714,7 +795,7 @@
             <div class="info-card">
                 <div class="info-icon"><i class="fas fa-clock"></i></div>
                 <h3>Horarios</h3>
-                <p>De <strong>10:30 a 12:00</strong> hrs.</p>
+                <p>Lunes a viernes de <strong>10:30 a 12:00</strong> hrs.</p>
             </div>
             <div class="info-card">
                 <div class="info-icon"><i class="fas fa-users"></i></div>
@@ -848,6 +929,259 @@
     </div>
 </section>
 
+<!-- ══════ CALENDARIO ENERO ══════ -->
+<section class="cal-section" id="calendario">
+    <div class="container reveal">
+        <div class="cal-head">
+            <span class="section-label">Calendario</span>
+            <h2 class="section-title">Planificación de enero 2027</h2>
+            <p class="section-desc">Cuatro semanas de entrenamiento. De lunes a viernes trabajamos lo físico, técnico y táctico, y cada sábado tiene una actividad especial.</p>
+        </div>
+        <div class="wk-tabs" role="tablist" aria-label="Semanas de enero">
+            <button type="button" class="wk-tab is-active" role="tab" aria-selected="true" aria-controls="wk1" id="wk1-tab"><strong>Semana 1</strong><span>4 al 9 ene</span></button>
+            <button type="button" class="wk-tab" role="tab" aria-selected="false" aria-controls="wk2" id="wk2-tab"><strong>Semana 2</strong><span>11 al 16 ene</span></button>
+            <button type="button" class="wk-tab" role="tab" aria-selected="false" aria-controls="wk3" id="wk3-tab"><strong>Semana 3</strong><span>18 al 23 ene</span></button>
+            <button type="button" class="wk-tab" role="tab" aria-selected="false" aria-controls="wk4" id="wk4-tab"><strong>Semana 4</strong><span>25 al 30 ene</span></button>
+        </div>
+        <div class="wk-legend">
+            <span><i class="dot dot-f"></i>Físico</span><span><i class="dot dot-t"></i>Técnico</span><span><i class="dot dot-ta"></i>Táctico</span>
+        </div>
+            <div class="wk-panel" role="tabpanel" id="wk1" aria-labelledby="wk1-tab">
+                <h3 class="wk-title">Semana 1 <span>· Del lunes 4 al sábado 9 de enero</span></h3>
+                <div class="wk-grid">
+                    <article class="day">
+                        <div class="day-top"><span>Lunes</span><b>4</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Arrancar rápido + saltos</dd></div>
+                            <div><dt>Técnico</dt><dd>Pases y remates al arco</dd></div>
+                            <div><dt>Táctico</dt><dd>Duelos 1 contra 1</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Martes</span><b>5</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Fuerza jugando: circuito físico-técnico</dd></div>
+                            <div><dt>Técnico</dt><dd>Conducciones y remates</dd></div>
+                            <div><dt>Táctico</dt><dd>Duelos 2 contra 1</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Miércoles</span><b>6</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para correr grandes distancias</dd></div>
+                            <div><dt>Técnico</dt><dd>Perfiles técnicos, pases y desmarques</dd></div>
+                            <div><dt>Táctico</dt><dd>Atacar en posesión</dd></div>
+                        </dl>
+                        <div class="day-badge day-badge--online"><i class="fas fa-laptop" aria-hidden="true"></i>Charla online para familias · PM</div>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Jueves</span><b>7</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la velocidad</dd></div>
+                            <div><dt>Técnico</dt><dd>Conducción, buscar el espacio libre, pasar y rematar</dd></div>
+                            <div><dt>Táctico</dt><dd>Atacar los espacios libres</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Viernes</span><b>8</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la resistencia</dd></div>
+                            <div><dt>Técnico</dt><dd>La pared y encarar</dd></div>
+                            <div><dt>Táctico</dt><dd>Partidos con diferentes reglas tácticas</dd></div>
+                        </dl>
+                    </article>
+                    <article class="cal day-sat">
+                        <div class="cal-top">Enero 2027</div>
+                        <div class="cal-body">
+                            <span class="cal-dow">Sábado</span>
+                            <span class="cal-day">9</span>
+                            <span class="cal-n">Semana 1</span>
+                            <p class="cal-what">Definición y finalización: técnica de remate y toma de decisiones frente al arco.</p>
+                            <div class="cal-special"><i class="fas fa-flag-checkered" aria-hidden="true"></i>Inauguración<br>Soccer Camp</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="wk-panel" role="tabpanel" id="wk2" aria-labelledby="wk2-tab" hidden>
+                <h3 class="wk-title">Semana 2 <span>· Del lunes 11 al sábado 16 de enero</span></h3>
+                <div class="wk-grid">
+                    <article class="day">
+                        <div class="day-top"><span>Lunes</span><b>11</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Arrancar rápido + saltos</dd></div>
+                            <div><dt>Técnico</dt><dd>¡A recuperar el balón apenas lo perdemos!</dd></div>
+                            <div><dt>Táctico</dt><dd>Cambiar rápido de atacante a defensor (y al revés)</dd></div>
+                        </dl>
+                        <div class="day-badge day-badge--tt"><i class="fas fa-chalkboard-user" aria-hidden="true"></i>Charla técnico-táctica para familias · PM</div>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Martes</span><b>12</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Fuerza jugando: circuito de obstáculos y animales</dd></div>
+                            <div><dt>Técnico</dt><dd>Elementos de la conducción</dd></div>
+                            <div><dt>Táctico</dt><dd>Duelos 1 contra 1 en espacio pequeño</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Miércoles</span><b>13</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para correr grandes distancias</dd></div>
+                            <div><dt>Técnico</dt><dd>Perfiles técnicos, pases y desmarques</dd></div>
+                            <div><dt>Táctico</dt><dd>Atacar todos juntos, con pases, hasta llegar al arco</dd></div>
+                        </dl>
+                        <div class="day-badge day-badge--online"><i class="fas fa-laptop" aria-hidden="true"></i>Charla online para familias · PM</div>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Jueves</span><b>14</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la velocidad</dd></div>
+                            <div><dt>Técnico</dt><dd>Conducción, buscar el espacio libre, pasar y rematar</dd></div>
+                            <div><dt>Táctico</dt><dd>Ataque directo</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Viernes</span><b>15</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la resistencia</dd></div>
+                            <div><dt>Técnico</dt><dd>La pared y encarar</dd></div>
+                            <div><dt>Táctico</dt><dd>Partidos con diferentes reglas tácticas</dd></div>
+                        </dl>
+                    </article>
+                    <article class="cal day-sat">
+                        <div class="cal-top">Enero 2027</div>
+                        <div class="cal-body">
+                            <span class="cal-dow">Sábado</span>
+                            <span class="cal-day">16</span>
+                            <span class="cal-n">Semana 2</span>
+                            <p class="cal-what">Pase, control y conducción a máxima intensidad.</p>
+                            <div class="cal-special"><i class="fas fa-droplet" aria-hidden="true"></i>Juegos<br>con agua</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="wk-panel" role="tabpanel" id="wk3" aria-labelledby="wk3-tab" hidden>
+                <h3 class="wk-title">Semana 3 <span>· Del lunes 18 al sábado 23 de enero</span></h3>
+                <div class="wk-grid">
+                    <article class="day">
+                        <div class="day-top"><span>Lunes</span><b>18</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Arrancar rápido + saltos</dd></div>
+                            <div><dt>Técnico</dt><dd>Conducción y remates al arco</dd></div>
+                            <div><dt>Táctico</dt><dd>Duelos 2 contra 1</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Martes</span><b>19</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Fuerza jugando: circuito físico-técnico</dd></div>
+                            <div><dt>Técnico</dt><dd>Pases y controles con los dos pies</dd></div>
+                            <div><dt>Táctico</dt><dd>Juegos de posesión</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Miércoles</span><b>20</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para correr grandes distancias</dd></div>
+                            <div><dt>Técnico</dt><dd>Pases en triángulo y remates al arco</dd></div>
+                            <div><dt>Táctico</dt><dd>Atacar todos juntos y defender todos juntos</dd></div>
+                        </dl>
+                        <div class="day-badge day-badge--online"><i class="fas fa-laptop" aria-hidden="true"></i>Charla online para familias · PM</div>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Jueves</span><b>21</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la velocidad</dd></div>
+                            <div><dt>Técnico</dt><dd>Defender, recuperar y conducir a toda velocidad para rematar</dd></div>
+                            <div><dt>Táctico</dt><dd>Contraataque: recuperar el balón y salir rápido al arco</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Viernes</span><b>22</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la resistencia</dd></div>
+                            <div><dt>Técnico</dt><dd>La pared y encarar</dd></div>
+                            <div><dt>Táctico</dt><dd>Partidos con diferentes reglas tácticas</dd></div>
+                        </dl>
+                    </article>
+                    <article class="cal day-sat">
+                        <div class="cal-top">Enero 2027</div>
+                        <div class="cal-body">
+                            <span class="cal-dow">Sábado</span>
+                            <span class="cal-day">23</span>
+                            <span class="cal-n">Semana 3</span>
+                            <p class="cal-what">Competencia: aplicación táctica en partidos reales.</p>
+                            <div class="cal-special"><i class="fas fa-trophy" aria-hidden="true"></i>Torneo Interno<br>Acción Fútbol + Premiación<small>Medallas</small></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="wk-panel" role="tabpanel" id="wk4" aria-labelledby="wk4-tab" hidden>
+                <h3 class="wk-title">Semana 4 <span>· Del lunes 25 al sábado 30 de enero</span></h3>
+                <div class="wk-grid">
+                    <article class="day">
+                        <div class="day-top"><span>Lunes</span><b>25</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Arrancar rápido + saltos</dd></div>
+                            <div><dt>Técnico</dt><dd>Partidos con ventaja: 2 contra 1 y 3 contra 2</dd></div>
+                            <div><dt>Táctico</dt><dd>Cambiar rápido de atacar a defender</dd></div>
+                        </dl>
+                        <div class="day-badge day-badge--tt"><i class="fas fa-chalkboard-user" aria-hidden="true"></i>Charla técnico-táctica para familias · PM</div>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Martes</span><b>26</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Fuerza jugando: circuito de obstáculos y animales</dd></div>
+                            <div><dt>Técnico</dt><dd>Conducciones y remates</dd></div>
+                            <div><dt>Táctico</dt><dd>Duelos 2 contra 1</dd></div>
+                        </dl>
+                        <div class="day-badge day-badge--desayuno"><i class="fas fa-mug-hot" aria-hidden="true"></i>Desayuno</div>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Miércoles</span><b>27</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para correr grandes distancias</dd></div>
+                            <div><dt>Técnico</dt><dd>Defender todos juntos y rematar al arco</dd></div>
+                            <div><dt>Táctico</dt><dd>Movemos juntos hacia el balón y salir al contraataque</dd></div>
+                        </dl>
+                        <div class="day-badge day-badge--online"><i class="fas fa-laptop" aria-hidden="true"></i>Charla online para familias · PM</div>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Jueves</span><b>28</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la velocidad</dd></div>
+                            <div><dt>Técnico</dt><dd>Remates al arco y defender</dd></div>
+                            <div><dt>Táctico</dt><dd>Transiciones del fútbol</dd></div>
+                        </dl>
+                    </article>
+                    <article class="day">
+                        <div class="day-top"><span>Viernes</span><b>29</b></div>
+                        <dl class="day-rows">
+                            <div><dt>Físico</dt><dd>Juegos para trabajar la resistencia</dd></div>
+                            <div><dt>Técnico</dt><dd>La pared y encarar</dd></div>
+                            <div><dt>Táctico</dt><dd>Partidos con diferentes reglas tácticas</dd></div>
+                        </dl>
+                    </article>
+                    <article class="cal day-sat">
+                        <div class="cal-top">Enero 2027</div>
+                        <div class="cal-body">
+                            <span class="cal-dow">Sábado</span>
+                            <span class="cal-day">30</span>
+                            <span class="cal-n">Semana 4</span>
+                            <p class="cal-what">Juego colectivo y cierre del ciclo de entrenamiento.</p>
+                            <div class="cal-special"><i class="fas fa-award" aria-hidden="true"></i>Juegos con agua<br>+ Reconocimiento<small>Diplomas</small></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        <ul class="wk-summary">
+            <li><i class="fas fa-futbol" aria-hidden="true"></i><span><strong>24</strong> entrenamientos presenciales</span></li>
+            <li><i class="fas fa-laptop" aria-hidden="true"></i><span><strong>4</strong> charlas online para familias</span></li>
+            <li><i class="fas fa-chalkboard-user" aria-hidden="true"></i><span><strong>2</strong> charlas técnico-tácticas para familias</span></li>
+            <li><i class="fas fa-trophy" aria-hidden="true"></i><span>Inauguración, juegos con agua, torneo interno y premiación</span></li>
+        </ul>
+    </div>
+</section>
+
 <!-- ══════ PRECIO ══════ -->
 <section class="precio-section" id="precio">
     <div class="container reveal">
@@ -934,6 +1268,13 @@ Muchas gracias.</p>
 </div><!-- /page-content -->
 
 <script>
+// Calendario: pestañas por semana
+document.querySelectorAll('.wk-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.wk-tab').forEach(t => { t.classList.toggle('is-active', t === tab); t.setAttribute('aria-selected', t === tab); });
+        document.querySelectorAll('.wk-panel').forEach(p => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    });
+});
 // Navbar scroll
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
