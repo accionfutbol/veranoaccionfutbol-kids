@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Inscripciones · Verano Kids 2027</title>
+<link rel="icon" href="img/logo-af.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/all.min.css">
+<style>
+:root { --rosa: #ff2e93; --negro: #0a0a0a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', sans-serif; background: radial-gradient(circle at 50% -20%, #3a1028, var(--negro) 60%) fixed; color: #fff; min-height: 100vh; }
+header { display: flex; align-items: center; gap: 16px; padding: 22px clamp(16px, 4vw, 40px); border-bottom: 1px solid rgba(255,255,255,.08); }
+header img { height: 52px; }
+header h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: 1.5px; font-size: clamp(1.5rem, 4vw, 2.1rem); line-height: 1; }
+header h1 small { display: block; font-family: 'Montserrat'; font-size: .7rem; letter-spacing: 3px; color: var(--rosa); font-weight: 700; margin-top: 4px; }
+main { padding: clamp(18px, 4vw, 40px); max-width: 1400px; margin: 0 auto; }
+.login { max-width: 400px; margin: 10vh auto; background: #141414; border: 1px solid rgba(255,46,147,.3); border-radius: 22px; padding: 34px 28px; text-align: center; }
+.login i.lock { font-size: 2rem; color: var(--rosa); margin-bottom: 14px; }
+.login h2 { font-family: 'Bebas Neue'; font-weight: 400; font-size: 1.9rem; letter-spacing: 1px; margin-bottom: 18px; }
+input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); background: #0b0b0b; color: #fff; font: inherit; font-size: 1rem; }
+input:focus { outline: none; border-color: var(--rosa); box-shadow: 0 0 0 3px rgba(255,46,147,.2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 24px; border-radius: 50px; border: 0; background: var(--rosa); color: #fff; font: inherit; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; font-size: .82rem; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255,46,147,.35); }
+.btn.sec { background: transparent; border: 2px solid rgba(255,255,255,.2); }
+.login .btn { width: 100%; margin-top: 14px; }
+.err { color: #ff9aa9; font-size: .88rem; margin-top: 12px; min-height: 1.2em; }
+.bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.stats { display: flex; gap: 14px; flex-wrap: wrap; }
+.stat { background: #141414; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 14px 20px; min-width: 150px; }
+.stat b { display: block; font-family: 'Bebas Neue'; font-weight: 400; font-size: 2.2rem; color: var(--rosa); line-height: 1; }
+.stat span { font-size: .75rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.search { max-width: 360px; margin-bottom: 16px; }
+.wrap { overflow-x: auto; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); background: #111; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+th { background: #181818; color: var(--rosa); font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; position: sticky; top: 0; white-space: nowrap; }
+td.n { color: #777; }
+td:nth-child(2) { white-space: nowrap; }
+td:nth-child(9) { min-width: 300px; }
+td:nth-child(8) { min-width: 260px; }
+tr:hover td { background: rgba(255,46,147,.05); }
+td a { color: #fff; }
+.vacio { padding: 50px 20px; text-align: center; color: #999; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header><img src="img/logo-af.png" alt="Acción Fútbol"><h1>Inscripciones<small>VERANO KIDS 2027</small></h1></header>
+<main>
+  <form class="login" id="login">
+    <i class="fas fa-lock lock"></i>
+    <h2>Acceso privado</h2>
+    <input type="password" id="clave" placeholder="Contraseña" autocomplete="current-password" required>
+    <button class="btn" type="submit"><i class="fas fa-right-to-bracket"></i>Entrar</button>
+    <p class="err" id="err"></p>
+  </form>
+  <section id="panel" hidden>
+    <div class="bar">
+      <div class="stats" id="stats"></div>
+      <div class="acts">
+        <button class="btn sec" id="recargar"><i class="fas fa-rotate"></i>Actualizar</button>
+        <button class="btn" id="excel"><i class="fas fa-file-excel"></i>Descargar Excel</button>
+        <button class="btn sec" id="salir"><i class="fas fa-right-from-bracket"></i>Salir</button>
+      </div>
+    </div>
+    <input class="search" id="buscar" placeholder="Buscar por nombre, correo o teléfono…">
+    <div class="wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let clave = sessionStorage.getItem('af-clave') || '';
+let datos = null;
+const CORTO = { email: 'Correo', nombre: 'Jugador/a', edad: 'Edad', anio: 'Año nac.', telefono: 'Teléfono apoderado/a', sede: 'Sede', dudas: 'Dudas o consultas' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function cargar() {
+  const r = await fetch('/api/inscripciones', { headers: { 'x-clave': clave } });
+  if (r.status === 401) throw new Error('Contraseña incorrecta');
+  if (!r.ok) throw new Error('No se pudo cargar (' + r.status + ')');
+  datos = await r.json();
+  $('login').hidden = true; $('panel').hidden = false;
+  pintar();
+}
+function pintar() {
+  const q = $('buscar').value.trim().toLowerCase();
+  const filas = datos.filas.slice().reverse().filter(f => !q || [f.nombre, f.email, f.telefono].join(' ').toLowerCase().includes(q));
+  const lc = datos.filas.filter(f => /LAS CONDES/i.test(f.sede)).length;
+  $('stats').innerHTML = `<div class="stat"><b>${datos.filas.length}</b><span>Inscritos</span></div><div class="stat"><b>${lc}</b><span>Las Condes</span></div><div class="stat"><b>${datos.filas.length - lc}</b><span>Peñalolén / Ñuñoa</span></div>`;
+  $('thead').innerHTML = '<tr><th>#</th><th>Fecha y hora</th>' + datos.campos.map(c => `<th title="${esc(c[1])}">${esc(CORTO[c[0]] || c[1])}</th>`).join('') + '</tr>';
+  $('tbody').innerHTML = filas.length ? filas.map((f, i) => `<tr><td class="n">${filas.length - i}</td><td>${esc(f.fechaTexto)}</td>` + datos.campos.map(([k]) => {
+    const v = esc(f[k]);
+    if (k === 'email') return `<td><a href="mailto:${v}">${v}</a></td>`;
+    if (k === 'telefono') return `<td><a href="https://wa.me/56${v}" target="_blank" rel="noopener">${v}</a></td>`;
+    return `<td>${v}</td>`;
+  }).join('') + '</tr>').join('') : `<tr><td colspan="${datos.campos.length + 2}" class="vacio">Aún no hay inscripciones.</td></tr>`;
+}
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); $('err').textContent = '';
+  clave = $('clave').value;
+  try { await cargar(); sessionStorage.setItem('af-clave', clave); } catch (er) { $('err').textContent = er.message; }
+});
+$('buscar').addEventListener('input', pintar);
+$('recargar').addEventListener('click', () => cargar().catch(er => alert(er.message)));
+$('salir').addEventListener('click', () => { sessionStorage.removeItem('af-clave'); location.reload(); });
+$('excel').addEventListener('click', async () => {
+  const r = await fetch('/api/inscripciones?formato=csv', { headers: { 'x-clave': clave } });
+  if (!r.ok) return alert('No se pudo descargar');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await r.blob());
+  a.download = 'inscripciones-verano-kids-2027.csv';
+  a.click();
+});
+if (clave) cargar().catch(() => { sessionStorage.removeItem('af-clave'); clave = ''; });
+</script>
+</body>
+</html>
