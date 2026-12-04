@@ -5,5 +5,6 @@ export const CAMPOS = [
   ['anio', 'Año de Nacimiento (Del Jugador o Arquero)'],
   ['telefono', 'Teléfono de Apoderado/a'],
   ['sede', 'Sede'],
-  ['dudas', 'Dudas o consultas']
+  ['dudas', 'Dudas o consultas'],
+  ['programa', 'Programa']
 ];

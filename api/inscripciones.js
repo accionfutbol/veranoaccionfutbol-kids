@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     const lineas = [['Fecha y hora', ...CAMPOS.map(c => c[1])].map(esc).join(';')]
       .concat(filas.map(f => [fechaChile(f.fecha), ...CAMPOS.map(([k]) => f[k])].map(esc).join(';')));
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="inscripciones-verano-kids-2027.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="inscripciones-verano-2027.csv"');
     return res.status(200).send('﻿' + lineas.join('\r\n'));
   }
   return res.status(200).json({ ok: true, campos: CAMPOS, filas: filas.map(f => ({ ...f, fechaTexto: fechaChile(f.fecha) })) });

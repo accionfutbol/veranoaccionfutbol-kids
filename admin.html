@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Inscripciones · Verano Kids 2027</title>
+<title>Inscripciones · Verano 2027</title>
 <link rel="icon" href="img/logo-af.png">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/all.min.css">
@@ -49,7 +49,7 @@ td a { color: #fff; }
 </style>
 </head>
 <body>
-<header><img src="img/logo-af.png" alt="Acción Fútbol"><h1>Inscripciones<small>VERANO KIDS 2027</small></h1></header>
+<header><img src="img/logo-af.png" alt="Acción Fútbol"><h1>Inscripciones<small>VERANO 2027 · KIDS Y ALTO RENDIMIENTO</small></h1></header>
 <main>
   <form class="login" id="login">
     <i class="fas fa-lock lock"></i>
@@ -75,7 +75,7 @@ td a { color: #fff; }
 const $ = id => document.getElementById(id);
 let clave = sessionStorage.getItem('af-clave') || '';
 let datos = null;
-const CORTO = { email: 'Correo', nombre: 'Jugador/a', edad: 'Edad', anio: 'Año nac.', telefono: 'Teléfono apoderado/a', sede: 'Sede', dudas: 'Dudas o consultas' };
+const CORTO = { email: 'Correo', nombre: 'Jugador/a', edad: 'Edad', anio: 'Año nac.', telefono: 'Teléfono apoderado/a', sede: 'Sede', dudas: 'Dudas o consultas', programa: 'Programa' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 async function cargar() {
@@ -90,7 +90,9 @@ function pintar() {
   const q = $('buscar').value.trim().toLowerCase();
   const filas = datos.filas.slice().reverse().filter(f => !q || [f.nombre, f.email, f.telefono].join(' ').toLowerCase().includes(q));
   const lc = datos.filas.filter(f => /LAS CONDES/i.test(f.sede)).length;
-  $('stats').innerHTML = `<div class="stat"><b>${datos.filas.length}</b><span>Inscritos</span></div><div class="stat"><b>${lc}</b><span>Las Condes</span></div><div class="stat"><b>${datos.filas.length - lc}</b><span>Peñalolén / Ñuñoa</span></div>`;
+  const kids = datos.filas.filter(f => /kids/i.test(f.programa || '')).length;
+  const ar = datos.filas.filter(f => /alto rendimiento/i.test(f.programa || '')).length;
+  $('stats').innerHTML = `<div class="stat"><b>${datos.filas.length}</b><span>Inscritos</span></div><div class="stat"><b>${kids}</b><span>Kids 4 a 6</span></div><div class="stat"><b>${ar}</b><span>Alto Rend. 7 a 15</span></div><div class="stat"><b>${lc}</b><span>Las Condes</span></div><div class="stat"><b>${datos.filas.length - lc}</b><span>Peñalolén / Ñuñoa</span></div>`;
   $('thead').innerHTML = '<tr><th>#</th><th>Fecha y hora</th>' + datos.campos.map(c => `<th title="${esc(c[1])}">${esc(CORTO[c[0]] || c[1])}</th>`).join('') + '</tr>';
   $('tbody').innerHTML = filas.length ? filas.map((f, i) => `<tr><td class="n">${filas.length - i}</td><td>${esc(f.fechaTexto)}</td>` + datos.campos.map(([k]) => {
     const v = esc(f[k]);
@@ -112,7 +114,7 @@ $('excel').addEventListener('click', async () => {
   if (!r.ok) return alert('No se pudo descargar');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(await r.blob());
-  a.download = 'inscripciones-verano-kids-2027.csv';
+  a.download = 'inscripciones-verano-2027.csv';
   a.click();
 });
 if (clave) cargar().catch(() => { sessionStorage.removeItem('af-clave'); clave = ''; });
