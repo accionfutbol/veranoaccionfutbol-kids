@@ -401,6 +401,31 @@
         @media (max-width: 768px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
         .ig-follow { background: var(--rosa) !important; color: #fff !important; }
 
+        /* ── POR QUÉ SOCCER CAMP KIDS ── */
+        .why-section { background: #ffe4f1; }
+        .why-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+        .why-card {
+            grid-column: span 2; position: relative; background: #fff; border: 3px solid var(--tinta); border-radius: 26px;
+            padding: 30px 24px 26px; box-shadow: 6px 6px 0 var(--c); transition: transform .25s;
+        }
+        .why-card:nth-child(4) { grid-column: 2 / span 2; }
+        .why-card:nth-child(1) { --c: var(--rosa); } .why-card:nth-child(2) { --c: var(--celeste); } .why-card:nth-child(3) { --c: var(--naranja); }
+        .why-card:nth-child(4) { --c: var(--verde); } .why-card:nth-child(5) { --c: var(--morado); }
+        .why-card:hover { transform: translateY(-6px) rotate(-1deg); }
+        .why-num {
+            position: absolute; top: -22px; left: 22px; width: 50px; height: 50px; border-radius: 50%;
+            display: grid; place-items: center; background: var(--c); color: #fff; border: 3px solid var(--tinta);
+            font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.4rem; transform: rotate(-8deg);
+        }
+        .why-card h3 { font-size: 1.4rem; font-weight: 700; margin: 8px 0 8px; line-height: 1.2; }
+        .why-card p { color: var(--texto); font-weight: 600; line-height: 1.6; }
+        @media (max-width: 960px) {
+            .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+            .why-card, .why-card:nth-child(4) { grid-column: auto; }
+            .why-card:nth-child(5) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } }
+
         /* ── PRECIO ── */
         .precio-section { background: var(--crema); text-align: center; }
         .precio-box {
@@ -805,6 +830,43 @@
         </div>
         <div style="text-align:center;margin-top:28px">
             <a class="btn-primary ig-follow" href="https://www.instagram.com/accionfutbol.cl" target="_blank" rel="noopener"><i class="fab fa-instagram" style="margin-right:8px"></i>Seguir en Instagram</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════ POR QUÉ SOCCER CAMP KIDS ══════ -->
+<section class="why-section" id="por-que">
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="--c:#ffe4f1"><path d="M0,30 C120,60 240,0 360,30 C480,60 600,0 720,30 C840,60 960,0 1080,30 C1200,60 1320,0 1440,30 L1440,60 L0,60 Z"/></svg>
+    <div class="container reveal">
+        <span class="section-label">¿Por qué elegirnos?</span>
+        <h2 class="section-title">¿Por qué <mark>Soccer Camp Kids?</mark></h2>
+        <p class="section-desc">El mejor plan para tu hijo este verano: fútbol, amigos y experiencias que va a recordar siempre.</p>
+        <div class="why-grid">
+            <article class="why-card">
+                <span class="why-num">1</span>
+                <h3>Aprenden jugando <span aria-hidden="true">⚽</span></h3>
+                <p>Todo el programa está diseñado en base a juegos. Tu hijo va a mejorar su fútbol sin darse cuenta, porque para ellos es pura diversión.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">2</span>
+                <h3>Ambiente seguro y profesional <span aria-hidden="true">🛡️</span></h3>
+                <p>Staff de entrenadores con metodología Acción Fútbol, especializados en primeras edades.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">3</span>
+                <h3>Experiencias que no olvidan <span aria-hidden="true">🎉</span></h3>
+                <p>Inauguración, juegos con agua en pleno verano, torneo interno con sus amigos, premiación con medalla y reconocimiento con diploma.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">4</span>
+                <h3>La familia participa <span aria-hidden="true">👨‍👩‍👦</span></h3>
+                <p>Actividades recreativas donde los apoderados comparten con sus hijos en la cancha. No es solo dejarlos e irse.</p>
+            </article>
+            <article class="why-card">
+                <span class="why-num">5</span>
+                <h3>Se llevan recuerdos reales <span aria-hidden="true">📸</span></h3>
+                <p>Sesiones fotográficas profesionales y registro audiovisual.</p>
+            </article>
         </div>
     </div>
 </section>
