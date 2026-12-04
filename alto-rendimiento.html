@@ -556,6 +556,11 @@
         #fBtn[disabled] { opacity: .75; cursor: wait; }
         #fBtn .fa-spinner { animation: spin 1s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
+        .gf-body { text-align: center; justify-items: center; }
+        .gf-btn { font-size: 1.25rem; padding: 18px 44px; gap: 12px; }
+        .gf-wsp { margin-top: 10px; padding-top: 22px; border-top: 1px dashed rgba(128,128,128,.4); width: 100%; }
+        .gf-wsp p { font-weight: 700; margin-bottom: 4px; }
+        .gf-wsp .btn-wsp-group { margin-top: 10px; }
         @media (max-width: 640px) {
             .form-head { padding: 26px 22px 22px; }
             .form-body { padding: 24px 20px 28px; }
@@ -658,14 +663,14 @@
     <a href="./" class="nav-brand" title="Elegir categoría"><img src="img/logo-af.png" alt="Acción Fútbol" class="nav-logo"></a>
     <ul class="nav-links" id="navLinks">
         <li><a href="#info">Info</a></li>
-        <li><a href="#formulario" class="nav-ins">Inscríbete</a></li>
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdxQcauiAtDhJhF2UYgBm204FwIXQDKy63c2uTdalGtJY5EBQ/viewform" target="_blank" rel="noopener" class="nav-ins">Inscríbete</a></li>
         <li><a href="#precio">Precio</a></li>
     </ul>
 </nav>
 
 <!-- ══════ BOTONES FLOTANTES ══════ -->
 <div class="fab-stack">
-    <a class="float-btn ins" href="#formulario" aria-label="Inscríbete"><i class="fas fa-pen-to-square"></i><span class="fab-tip">Inscríbete</span></a>
+    <a class="float-btn ins" href="https://docs.google.com/forms/d/e/1FAIpQLSdxQcauiAtDhJhF2UYgBm204FwIXQDKy63c2uTdalGtJY5EBQ/viewform" target="_blank" rel="noopener" aria-label="Inscríbete"><i class="fas fa-pen-to-square"></i><span class="fab-tip">Inscríbete</span></a>
     <a class="float-btn wsp" href="https://wa.me/56920934768?text=Hola%2C%20quiero%20información%20del%20programa%20Verano%20Alto%20Rendimiento%202027" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i class="fab fa-whatsapp"></i><span class="fab-tip">WhatsApp</span></a>
 </div>
 
@@ -682,7 +687,7 @@
         <p class="hero-sub">Academia Profesional de Fútbol — Santiago, Chile</p>
         <p class="hero-date">Todo Enero 2027 — 30 sesiones</p>
         <div class="hero-buttons">
-            <a href="#formulario" class="btn-primary">¡Inscríbete ahora!</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdxQcauiAtDhJhF2UYgBm204FwIXQDKy63c2uTdalGtJY5EBQ/viewform" target="_blank" rel="noopener" class="btn-primary">¡Inscríbete ahora!</a>
             <a href="#info" class="btn-secondary">Más info</a>
         </div>
         <a class="cat-switch" href="kids">¿Tu hijo/a tiene de 4 a 6 años? Ver Verano Kids →</a>
@@ -887,7 +892,7 @@
                 <p>Inscríbete antes del <span class="promo-date">10 de diciembre 2026</span> y obtén un <strong>30% de descuento</strong></p>
             </div>
             <div style="margin-top: 28px;">
-                <a href="#formulario" class="btn-primary" style="display: inline-block;">¡Inscríbete ahora!</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdxQcauiAtDhJhF2UYgBm204FwIXQDKy63c2uTdalGtJY5EBQ/viewform" target="_blank" rel="noopener" class="btn-primary" style="display: inline-block;">¡Inscríbete ahora!</a>
             </div>
         </div>
     </div>
@@ -909,68 +914,13 @@ Completando esta información te vamos a enviar un correo electrónico, para des
 
 Muchas gracias.</p>
             </div>
-            <form class="form-body" id="inscForm" novalidate>
-                <div class="field">
-                    <label for="f-email">Correo electrónico<span class="req">*</span></label>
-                    <input class="finput" id="f-email" name="emailAddress" type="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com">
-                    <span class="ferr">Ingresa un correo válido.</span>
+            <div class="form-body gf-body">
+                <a class="btn-primary gf-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdxQcauiAtDhJhF2UYgBm204FwIXQDKy63c2uTdalGtJY5EBQ/viewform" target="_blank" rel="noopener"><i class="fas fa-pen-to-square"></i> INSCRIBIRSE</a>
+                <p class="fnote">Se abre el formulario de inscripción en una pestaña nueva.</p>
+                <div class="gf-wsp">
+                    <p>Después de inscribirte, únete al grupo de WhatsApp:</p>
+                    <a class="btn-wsp-group" href="https://chat.whatsapp.com/D3brF9JGMuEIHhgoAJOTWv" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>Unirme al grupo de WhatsApp</a>
                 </div>
-                <div class="field">
-                    <label for="f-nombre">Nombre y Apellido (Del Jugador o Arquero)<span class="req">*</span></label>
-                    <input class="finput" id="f-nombre" name="entry.2044416105" type="text" autocomplete="name" required>
-                    <span class="ferr">Esta pregunta es obligatoria.</span>
-                </div>
-                <div class="fgrid">
-                    <div class="field">
-                        <label for="f-edad">Edad (Del Jugador o Arquero)<span class="req">*</span></label>
-                        <select class="fselect" id="f-edad" name="entry.1148394198" required><option value="">Elige</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select>
-                        <span class="ferr">Esta pregunta es obligatoria.</span>
-                    </div>
-                    <div class="field">
-                        <label for="f-anio">Año de Nacimiento (Del Jugador o Arquero)<span class="req">*</span></label>
-                        <select class="fselect" id="f-anio" name="entry.1095919595" required><option value="">Elige</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option></select>
-                        <span class="ferr">Esta pregunta es obligatoria.</span>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="f-tel">Teléfono de Apoderado/a (solo números, sin +56 ni espacios)<span class="req">*</span></label>
-                    <input class="finput" id="f-tel" name="entry.1960488269" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{8,9}" maxlength="9" required placeholder="912345678">
-                    <span class="ferr">Ingresa solo números, 8 o 9 dígitos (ej: 912345678).</span>
-                </div>
-                <fieldset class="field">
-                    <legend>Tenemos 2 sedes para el Soccer Camp Verano de Alto Rendimiento ¿Cuál vas a seleccionar?<span class="req">*</span></legend>
-                    <div class="opts">
-                        <label class="opt"><input type="radio" name="entry.1677258233" value="LAS CONDES - CLUB ORIENTE, NUEVA BILBAO 9495, SANTIAGO DE CHILE." required><span class="dot"></span><span>LAS CONDES - CLUB ORIENTE, NUEVA BILBAO 9495, SANTIAGO DE CHILE.</span></label>
-                        <label class="opt"><input type="radio" name="entry.1677258233" value="PEÑALOLÉN - COMPLEJO HONORINO LANDA, PENÍNSULA 1963, PEÑALOLÉN, SANTIAGO DE CHILE."><span class="dot"></span><span>PEÑALOLÉN - COMPLEJO HONORINO LANDA, PENÍNSULA 1963, PEÑALOLÉN, SANTIAGO DE CHILE.</span></label>
-                    </div>
-                    <span class="ferr">Esta pregunta es obligatoria.</span>
-                </fieldset>
-                <fieldset class="field">
-                    <legend>¿DUDAS, CONSULTAS Y PREGUNTAS? (SI TIENES ALGUNA DUDA, ESCRIBIR EN OTROS).<span class="req">*</span></legend>
-                    <div class="opts">
-                        <label class="opt"><input type="radio" name="entry.580682509" value="NINGUNA DUDA O CONSULTA" required><span class="dot"></span><span>NINGUNA DUDA O CONSULTA</span></label>
-                        <label class="opt"><input type="radio" name="entry.580682509" value="__other_option__"><span class="dot"></span><span>Otro:</span></label>
-                    </div>
-                    <div class="other-wrap" id="otherWrap">
-                        <input class="finput" id="f-otro" name="entry.580682509.other_option_response" type="text" placeholder="Escribe tu duda o consulta" aria-label="Otro: tu duda o consulta">
-                    </div>
-                    <span class="ferr">Esta pregunta es obligatoria.</span>
-                </fieldset>
-                <input type="hidden" name="programa" value="Alto Rendimiento 7 a 15 años">
-                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-                <p class="fmsg" id="fMsg" role="alert"></p>
-                <div class="fsubmit">
-                    <span class="fnote">* Obligatorio</span>
-                    <button class="btn-primary" type="submit" id="fBtn"><span class="lbl">Enviar inscripción</span><i class="fas fa-paper-plane" style="margin-left:10px"></i></button>
-                </div>
-            </form>
-            <div class="form-done" id="formDone" role="status" tabindex="-1">
-                <div class="ok-icon"><i class="fas fa-check"></i></div>
-                <h3>¡Inscripción enviada!</h3>
-                <p>Gracias por querer ser parte de Acción Fútbol. Recuerda ingresar al siguiente grupo de WhatsApp. ¡Vamos con todo!</p>
-                <a class="btn-wsp-group" href="https://chat.whatsapp.com/D3brF9JGMuEIHhgoAJOTWv" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>Unirme al grupo de WhatsApp</a>
-                <p class="fnote" style="margin-top:18px">Te enviaremos un correo con los últimos pasos y el pago.</p>
-                <button type="button" class="btn-secondary" id="fAgain" style="margin-top:18px"><i class="fas fa-rotate-left" style="margin-right:8px"></i>Inscribir a otro jugador</button>
             </div>
         </div>
     </div>
@@ -983,7 +933,7 @@ Muchas gracias.</p>
         <h2>Vive el <span>mejor verano</span> de tu vida</h2>
         <p>Únete al programa de alto rendimiento más completo de Santiago. Cupos limitados.</p>
         <div class="hero-buttons">
-            <a href="#formulario" class="btn-primary">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdxQcauiAtDhJhF2UYgBm204FwIXQDKy63c2uTdalGtJY5EBQ/viewform" target="_blank" rel="noopener" class="btn-primary">
                 <i class="fas fa-futbol" style="margin-right:8px;"></i> Inscríbete aquí
             </a>
             <a href="https://wa.me/56920934768?text=Hola%2C%20quiero%20información%20del%20programa%20Verano%20Alto%20Rendimiento%202027" target="_blank" rel="noopener" class="btn-secondary">
@@ -1020,103 +970,6 @@ const secObs = new IntersectionObserver((entries) => {
     });
 }, { rootMargin: '-45% 0px -50% 0px' });
 ['info', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
-
-// Formulario de inscripción → almacenamiento privado en Vercel
-(function(){
-    const form = document.getElementById('inscForm');
-    if (!form) return;
-    // Función de Vercel que guarda la inscripción
-    const SCRIPT_URL = '/api/inscripcion';
-    const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfX8nu8ohchnwnDES3MwOAsI7-IgTJmYVytMG7_oT_Xd0zfBg/viewform';
-    const otherWrap = document.getElementById('otherWrap');
-    const otherInput = document.getElementById('f-otro');
-    const tel = document.getElementById('f-tel');
-    const btn = document.getElementById('fBtn');
-    const msg = document.getElementById('fMsg');
-    const done = document.getElementById('formDone');
-    tel.addEventListener('input', () => { const v = tel.value.replace(/\D/g, '').slice(0, 9); if (v !== tel.value) tel.value = v; });
-    form.querySelectorAll('input[name="entry.580682509"]').forEach(r => r.addEventListener('change', () => {
-        const on = form.querySelector('input[name="entry.580682509"]:checked')?.value === '__other_option__';
-        otherWrap.classList.toggle('show', on);
-        if (on) otherInput.focus();
-    }));
-    function check(field) {
-        let ok = true;
-        field.querySelectorAll('input:not([type=radio]), select').forEach(el => {
-            if (el.id === 'f-otro') return;
-            if (!el.checkValidity() || !el.value.trim()) ok = false;
-        });
-        const radios = field.querySelectorAll('input[type=radio]');
-        if (radios.length) {
-            const sel = [...radios].find(r => r.checked);
-            if (!sel) ok = false;
-            else if (sel.value === '__other_option__' && !otherInput.value.trim()) ok = false;
-        }
-        field.classList.toggle('invalid', !ok);
-        return ok;
-    }
-    function prefillUrl(fd) {
-        const q = new URLSearchParams(fd);
-        q.delete('website');
-        if (q.get('entry.580682509') !== '__other_option__') q.delete('entry.580682509.other_option_response');
-        if ((q.get('entry.1677258233') || '').startsWith('PEÑALOLÉN')) q.set('entry.1677258233', 'PEÑALOLEN - COMPLETO HONORINO LANDA, PENÍSULA 1693, PEÑALOLEN, SANTIAGO DE CHILE.');
-        q.set('usp', 'pp_url');
-        return GFORM + '?' + q.toString();
-    }
-    function showError(fd) {
-        msg.innerHTML = 'No pudimos enviar tu inscripción. Revisa tu conexión e inténtalo de nuevo, o <a href="' + prefillUrl(fd) + '" target="_blank" rel="noopener">envíala aquí</a>.';
-        msg.classList.add('show');
-    }
-    function busy(on) {
-        btn.disabled = on;
-        btn.querySelector('.lbl').textContent = on ? 'Enviando…' : 'Enviar inscripción';
-        btn.querySelector('i').className = on ? 'fas fa-spinner' : 'fas fa-paper-plane';
-    }
-    form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f && f.classList.contains('invalid')) check(f); });
-    form.addEventListener('change', e => { const f = e.target.closest('.field'); if (f && f.classList.contains('invalid')) check(f); });
-    form.addEventListener('submit', async e => {
-        e.preventDefault();
-        msg.classList.remove('show');
-        const fields = [...form.querySelectorAll('.field')];
-        const bad = fields.filter(f => !check(f));
-        if (bad.length) { bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-        const fd = new FormData(form);
-        if (!SCRIPT_URL) { window.open(prefillUrl(fd), '_blank', 'noopener'); return; }
-        const duda = fd.get('entry.580682509') === '__other_option__' ? otherInput.value.trim() : fd.get('entry.580682509');
-        const body = new URLSearchParams({
-            email: fd.get('emailAddress'),
-            nombre: fd.get('entry.2044416105'),
-            edad: fd.get('entry.1148394198'),
-            anio: fd.get('entry.1095919595'),
-            telefono: fd.get('entry.1960488269'),
-            sede: fd.get('entry.1677258233'),
-            dudas: duda,
-            programa: fd.get('programa'),
-            website: fd.get('website') || ''
-        });
-        busy(true);
-        try {
-            const r = await fetch(SCRIPT_URL, { method: 'POST', body });
-            const j = await r.json();
-            if (!j.ok) throw new Error(j.error || 'error');
-            form.style.display = 'none';
-            done.classList.add('show');
-            document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-            done.focus({ preventScroll: true });
-        } catch (err) {
-            showError(fd);
-        } finally {
-            busy(false);
-        }
-    });
-    document.getElementById('fAgain').addEventListener('click', () => {
-        form.reset();
-        otherWrap.classList.remove('show');
-        done.classList.remove('show');
-        form.style.display = '';
-        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-})();
 
 // Reveal on scroll
 const observer = new IntersectionObserver((entries) => {
