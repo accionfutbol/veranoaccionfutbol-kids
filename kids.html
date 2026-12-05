@@ -418,6 +418,7 @@
             font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.4rem; transform: rotate(-8deg);
         }
         .why-card h3 { font-size: 1.4rem; font-weight: 700; margin: 8px 0 8px; line-height: 1.2; }
+        .why-card h3 .nw { white-space: nowrap; }
         .why-card p { color: var(--texto); font-weight: 600; line-height: 1.6; }
         @media (max-width: 960px) {
             .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
@@ -588,6 +589,12 @@
             .precio-badge b { font-size: 1.6rem; }
             .deco.ball { font-size: 2.2rem; }
         }
+        /* Titulares centrados */
+        .section-label { display: block; width: fit-content; margin-left: auto; margin-right: auto; }
+        .section-title { text-align: center; }
+        .section-desc { text-align: center; margin-left: auto; margin-right: auto; }
+        .info-sub { justify-content: center; }
+        .sede-unica { margin-left: auto; margin-right: auto; }
     </style>
 </head>
 <body>
@@ -849,7 +856,7 @@
             </article>
             <article class="why-card">
                 <span class="why-num">2</span>
-                <h3>Ambiente seguro y profesional <span aria-hidden="true">🛡️</span></h3>
+                <h3>Ambiente seguro y <span class="nw">profesional <span aria-hidden="true">🛡️</span></span></h3>
                 <p>Staff de entrenadores con metodología Acción Fútbol, especializados en primeras edades.</p>
             </article>
             <article class="why-card">
