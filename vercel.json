@@ -32,5 +32,27 @@
       "destination": "https://veranoaccionfutbol.cl/:path*",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "accionfutbolkids4a6.cl"
+        }
+      ],
+      "destination": "/kids-2"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.accionfutbolkids4a6.cl"
+        }
+      ],
+      "destination": "/kids-2"
+    }
   ]
 }
